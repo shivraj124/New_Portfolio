@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/*
+  The opacity animation is applied to the paths INSIDE the #logo-filled group.
+  The 'path' at the end of the selector is the key change.
+*/
+#logo-filled path {
+  opacity: 0;
+  animation: reveal 1s ease-in 0.75s forwards;
+}
+
+/*
+  The drawing animation is applied to the path INSIDE the #logo-outline group.
+*/
+#logo-outline path {
+  /* This is your final path length */
+  stroke-dasharray: 7912;
+  stroke-dashoffset: 7912;
+  animation: draw 3s ease-in-out forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+  }
+}
